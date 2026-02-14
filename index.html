@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz San Valentín 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* Corazones flotando */
+.heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{ transform:translateY(100vh) scale(0.5); opacity:1; }
+    100%{ transform:translateY(-10vh) scale(1.2); opacity:0; }
+}
+
+.container{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    width:380px;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+    text-align:center;
+    color:white;
+    position:relative;
+    z-index:2;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+input{
+    width:90%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:10px;
+    border:none;
+    outline:none;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn-primary{
+    background:white;
+    color:#ff4e78;
+}
+
+.btn-primary:hover{
+    transform:scale(1.05);
+}
+
+.hidden{
+    display:none;
+}
+
+.buttons{
+    margin-top:20px;
+    position:relative;
+    height:100px;
+}
+
+.btn-yes{
+    background:#28a745;
+    color:white;
+}
+
+.btn-no{
+    background:#dc3545;
+    color:white;
+    position:absolute;
+}
+
+.message{
+    margin-top:20px;
+    font-size:16px;
+    font-weight:500;
+    animation: fadeIn 2s ease forwards;
+    opacity:0;
+}
+
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+</style>
+
+</head>
+<body>
+
+<script>
+// Corazones flotando iniciales
+for(let i=0;i<25;i++){
+    crearCorazon();
+}
+
+function crearCorazon(){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+</script>
+
+<div class="container">
+
+<div id="login">
+    <h2>💌 Feliz San Valentín 💌</h2>
+    <input type="text" placeholder="Usuario">
+    <input type="password" placeholder="Contraseña">
+    <button class="btn-primary" onclick="entrar()">Entrar</button>
+</div>
+
+<div id="pregunta" class="hidden">
+    <h2>¿Estás feliz conmigo? 💕</h2>
+    <div class="buttons">
+        <button class="btn-yes" onclick="feliz()">Sí 💖</button>
+        <button class="btn-no" id="noBtn">No 😅</button>
+    </div>
+    <div class="message" id="mensaje"></div>
+</div>
+
+</div>
+
+<script>
+function entrar(){
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("pregunta").classList.remove("hidden");
+}
+
+function feliz(){
+    document.getElementById("mensaje").innerHTML=
+    "Baby gracias por un día más conmigo me alegro que tengamos un día más de novios te amo demasiado de verdad eres la mejor novia del mundo feliz san valentine gracias por los buenos momentos y por escucharme y jugar conmigo te amo demasiado mi niña mi estrella 💞 te amo  este es nuestro segundo san valentine ojalá y que estemos en 2829299292 muchos mas te amo mi adorable pequeña bebé ❤️";
+
+    for(let i=0;i<40;i++){
+        crearCorazon();
+    }
+}
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",function(){
+    const x=Math.random()*220;
+    const y=Math.random()*60;
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+});
+</script>
+
+</body>
+</html>
